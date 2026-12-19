@@ -109,10 +109,15 @@ export default function App() {
 
       <main>
         <Hero isMobile={isMobile} onNavigate={handleNavigate} />
+        <div className="roman-divider" aria-hidden="true"><span>✦</span></div>
         <About onNavigate={handleNavigate} />
+        <div className="roman-divider" aria-hidden="true"><span>✦</span></div>
         <Experience />
+        <div className="roman-divider" aria-hidden="true"><span>✦</span></div>
         <Projects />
+        <div className="roman-divider" aria-hidden="true"><span>✦</span></div>
         <Skills />
+        <div className="roman-divider" aria-hidden="true"><span>✦</span></div>
         <Contact onNavigate={handleNavigate} />
       </main>
     </>

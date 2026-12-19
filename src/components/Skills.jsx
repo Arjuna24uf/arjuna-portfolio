@@ -5,43 +5,52 @@ import TiltCard from './TiltCard'
 
 const skillGroups = [
   {
-    key: 'using',
-    badge: 'Using in Projects',
-    title: 'Web & Tech Fundamentals',
-    desc: 'Technologies and technical tools I have applied in my live web projects, coursework, and fieldwork.',
+    key: 'productQa',
+    badge: 'Product & QA',
+    title: 'Product, QA & AI-Assisted Builder',
+    desc: 'Defining real user problems, guiding UI/UX direction, running cross-device manual QA, and shipping with spec-driven AI workflows.',
     accent: 'red',
-    items: skills.using,
+    items: skills.productQa,
   },
   {
-    key: 'learning',
-    badge: 'Currently Learning',
-    title: 'Next-Level Frontend & 3D',
-    desc: 'Actively studying modern component frameworks, 3D web graphics, and UI/UX systems — including this portfolio.',
+    key: 'techStack',
+    badge: 'Applied & Learning',
+    title: 'Modern Web & CS Coursework',
+    desc: 'Full-stack technologies applied across live deployments (UniTrack, SERVISIN, SALDOIN) alongside Informatics Engineering fundamentals.',
     accent: 'amber',
-    items: skills.learning,
+    items: skills.techStack,
   },
   {
     key: 'creative',
     badge: 'Content & Media',
     title: 'Creative & Digital Growth',
-    desc: 'Hands-on experience growing YouTube (40.6K subs) and TikTok (1M+ likes) from scratch.',
+    desc: 'Hands-on experience growing YouTube (40.6K+ subs) and TikTok (1M+ likes) from scratch, plus 3D visual exploration.',
     accent: 'purple',
     items: skills.creative,
   },
   {
-    key: 'soft',
-    badge: 'Human Skills',
-    title: 'Coaching, Service & Discipline',
-    desc: 'Built through daily client interaction as a Personal Trainer, cashier, and team collaborator.',
+    key: 'operations',
+    badge: 'IT & Operations',
+    title: 'Hardware, Coaching & Service',
+    desc: 'Practical TKJ networking & CCTV background combined with daily customer communication and personal training discipline.',
     accent: 'green',
-    items: skills.soft,
+    items: skills.operations,
   },
+]
+
+const orbitItems = [
+  'Next.js',
+  'TypeScript',
+  'React',
+  'Manual QA',
+  'UI/UX',
+  'Prisma',
+  'Three.js',
+  'Tailwind',
 ]
 
 export default function Skills() {
   const [hoveredSkill, setHoveredSkill] = useState(null)
-
-  const orbitItems = [...skills.using.slice(0, 6), ...skills.learning]
 
   return (
     <section id="skills" className="section skills-section">
@@ -56,19 +65,19 @@ export default function Skills() {
           >
             <div className="section-label">
               <span className="num">04.</span>
-              <span>Skills & Arsenal</span>
+              <span>Skills &amp; Arsenal</span>
             </div>
 
             <h2 className="title">
-              Craft, Code <br />& <em>Discipline.</em>
+              Craft, Product <br />&amp; <em>Discipline.</em>
             </h2>
 
             <p className="lead skills-lead">
-              No inflated percentage bars — just a transparent breakdown of what I build with today, what I’m actively learning next, and the creative skills behind my channels.
+              No inflated percentage bars — just an honest, interview-ready breakdown of what I own independently, the modern web stack I ship and study with, and the creative skills behind my channels.
             </p>
           </motion.div>
 
-          {/* Interactive 3D-style Orbital Core */}
+          {/* Interactive 3D-style Orbital Core (Centered & Mobile-Safe) */}
           <motion.div
             className="skills-orbit-wrap"
             initial={{ opacity: 0, scale: 0.92 }}
@@ -82,7 +91,7 @@ export default function Skills() {
               <div className="orbit-core">
                 <span className="orbit-core-star">✦</span>
                 <span className="orbit-core-label">
-                  {hoveredSkill || 'Always Building'}
+                  {hoveredSkill || 'Builder × QA'}
                 </span>
               </div>
 
@@ -92,7 +101,7 @@ export default function Skills() {
                   <button
                     key={item}
                     type="button"
-                    className="orbit-node"
+                    className={`orbit-node ${hoveredSkill === item ? 'is-active' : ''}`}
                     style={{ '--angle': `${angle}deg` }}
                     onMouseEnter={() => setHoveredSkill(item)}
                     onMouseLeave={() => setHoveredSkill(null)}

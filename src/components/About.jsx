@@ -131,10 +131,10 @@ export default function About({ onNavigate }) {
               <div className="about-frame-overlay">
                 <span className="chip">
                   <span className="dot" />
-                  Open for Freelance
+                  Open for Internship &amp; Freelance
                 </span>
                 <p className="about-frame-quote">
-                  “Discipline from the gym, storytelling from content, and logic from code.”
+                  “Discipline from the gym, storytelling from content, and structured execution in tech.”
                 </p>
               </div>
             </TiltCard>

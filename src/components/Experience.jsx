@@ -96,9 +96,9 @@ export default function Experience() {
                   <span className="dot" />
                   Mindset
                 </div>
-                <h3 className="edu-title">Learning in Public</h3>
+                <h3 className="edu-title">Builder &amp; QA Mindset</h3>
                 <p className="edu-text">
-                  As a beginner developer, I focus on shipping real, working web projects that solve problems I know firsthand — and improving with every build.
+                  I focus on shipping real products that people actually use — from classmates on UniTrack to daily dogfooding on SALDOIN — backed by cross-device manual QA and iterative polish.
                 </p>
               </TiltCard>
             </div>

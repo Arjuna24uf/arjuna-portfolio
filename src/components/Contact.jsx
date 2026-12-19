@@ -5,8 +5,18 @@ import Icon from './Icon'
 import TiltCard from './TiltCard'
 
 export default function Contact({ onNavigate }) {
-  const [form, setForm] = useState({ name: '', email: '', subject: 'Freelance / Project', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', subject: 'Internship / Job', message: '' })
   const [status, setStatus] = useState({ state: 'idle', note: '' })
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    navigator.clipboard?.writeText(profile.email).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -34,7 +44,7 @@ export default function Contact({ onNavigate }) {
         const data = await res.json()
         if (data.success) {
           setStatus({ state: 'sent', note: 'Message sent! Arjuna will get back to you soon.' })
-          setForm({ name: '', email: '', subject: 'Freelance / Project', message: '' })
+          setForm({ name: '', email: '', subject: 'Internship / Job', message: '' })
           return
         }
       } catch {
@@ -80,7 +90,7 @@ export default function Contact({ onNavigate }) {
             </h2>
 
             <p className="lead contact-lead">
-              Open for freelance web projects, content collaborations, personal training inquiries, or internship opportunities. Reach out directly anytime.
+              Open for internship, entry-level roles, freelance web products, QA/product collaboration, or content partnerships. Reach out directly anytime.
             </p>
 
             <div className="contact-cards">
@@ -115,7 +125,16 @@ export default function Contact({ onNavigate }) {
                   <span className="channel-label">Email Address</span>
                   <strong className="channel-value">{profile.email}</strong>
                 </div>
-                <Icon name="external" size={16} className="channel-arrow" />
+                <button
+                  type="button"
+                  className={`copy-email-btn ${copied ? 'is-copied' : ''}`}
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  title="Copy email address"
+                >
+                  <Icon name={copied ? 'check' : 'copy'} size={15} />
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
               </TiltCard>
 
               <div className="contact-channel glass is-static">
@@ -190,7 +209,7 @@ export default function Contact({ onNavigate }) {
                 <div className="form-field">
                   <span>Topic</span>
                   <div className="topic-pills">
-                    {['Freelance / Project', 'Content Collab', 'Personal Training', 'Other'].map((topic) => (
+                    {['Internship / Job', 'Freelance / Project', 'Content Collab', 'Personal Training'].map((topic) => (
                       <button
                         key={topic}
                         type="button"
